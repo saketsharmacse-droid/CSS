@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Morphing Particles Loader</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #0f0f0f, #000);
+            overflow: hidden;
+        }
+
+        .morphing-loader {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            perspective: 1000px;
+        }
+
+        .particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            background-size: 400% 400%;
+            animation: 
+                morph 3s ease-in-out infinite,
+                colorShift 4s ease-in-out infinite,
+                glow 2s ease-in-out infinite alternate;
+            filter: blur(0.5px);
+        }
+
+        .particle:nth-child(1) {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            animation-delay: 0.5s;
+        }
+
+        .particle:nth-child(3) {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(4) {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            animation-delay: 1.5s;
+        }
+
+        .particle:nth-child(5) {
+            top: 25%;
+            right: 25%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(6) {
+            bottom: 25%;
+            right: 25%;
+            animation-delay: 2.5s;
+        }
+
+        .particle:nth-child(7) {
+            bottom: 25%;
+            left: 25%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(8) {
+            top: 25%;
+            left: 25%;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes morph {
+            0%, 100% {
+                transform: scale(1) rotate(0deg) translateZ(0);
+                border-radius: 50%;
+            }
+            25% {
+                transform: scale(1.5) rotate(90deg) translateZ(20px);
+                border-radius: 20%;
+            }
+            50% {
+                transform: scale(0.8) rotate(180deg) translateZ(-10px);
+                border-radius: 10%;
+            }
+            75% {
+                transform: scale(1.2) rotate(270deg) translateZ(15px);
+                border-radius: 30%;
+            }
+        }
+
+        @keyframes colorShift {
+            0% {
+                background-position: 0% 50%;
+                filter: hue-rotate(0deg) saturate(1);
+            }
+            25% {
+                background-position: 100% 50%;
+                filter: hue-rotate(90deg) saturate(1.5);
+            }
+            50% {
+                background-position: 50% 0%;
+                filter: hue-rotate(180deg) saturate(0.8);
+            }
+            75% {
+                background-position: 50% 100%;
+                filter: hue-rotate(270deg) saturate(1.2);
+            }
+            100% {
+                background-position: 0% 50%;
+                filter: hue-rotate(360deg) saturate(1);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 
+                    0 0 5px rgba(255, 107, 107, 0.6),
+                    0 0 10px rgba(255, 107, 107, 0.4),
+                    0 0 15px rgba(255, 107, 107, 0.2);
+            }
+            100% {
+                box-shadow: 
+                    0 0 10px rgba(69, 183, 209, 0.8),
+                    0 0 20px rgba(69, 183, 209, 0.6),
+                    0 0 30px rgba(69, 183, 209, 0.4);
+            }
+        }
+
+        /* Center connecting lines */
+        .morphing-loader::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, #4ecdc4, transparent);
+            transform: translate(-50%, -50%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .morphing-loader::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #45b7d1, transparent);
+            transform: translate(-50%, -50%);
+            animation: pulse 2s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="morphing-loader">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+</body>
+</html>
